@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Planner</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 380px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            display: block;
+            margin: 0 auto 10px;
+            width: 60px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 10px;
+            margin: 8px 0;
+            background: #f1f1f1;
+            display: flex;
+            align-items: center;
+            border-radius: 8px;
+        }
+
+        .tick {
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .task-text {
+            flex-grow: 1;
+        }
+
+        /* RULE BOOK */
+        .rules {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f9f9f9;
+            border-left: 4px solid #4CAF50;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .rules h3 {
+            margin-bottom: 8px;
+        }
+
+        .rules li {
+            margin: 6px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" class="logo">
+
+    <h2><i class="fa fa-calendar-check"></i> Daily Planner</h2>
+
+    <div class="input-area">
+        <input type="text" id="taskInput" placeholder="Enter your task">
+        <button onclick="addTask()">
+            <i class="fa fa-plus"></i>
+        </button>
+    </div>
+
+    <ul id="taskList"></ul>
+
+    <!-- RULE BOOK -->
+    <div class="rules">
+        <h3><i class="fa fa-book"></i> RULE BOOK</h3>
+        <ul>
+            <li><b>DSA:</b> one lecture per day + assignments (2 days plan, morning)</li>
+            <li><b>OOPS:</b> 1 lecture per day + practice next day (morning)</li>
+            <li><b>HTML:</b> 2 chapters per day + practice same day (afternoon)</li>
+            <li><b>English:</b> 1 unit per day (afternoon)</li>
+            <li><b>SQL:</b> 1 hr/day + practice (evening/night)</li>
+            <li><i>Notes should be made just after completing lecture, or during lecture if it is long.</i></li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    let today = new Date().toDateString();
+
+    if (localStorage.getItem("date") !== today) {
+        localStorage.removeItem("tasks");
+        localStorage.setItem("date", today);
+    }
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    function saveTasks() {
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+        let list = document.getElementById("taskList");
+        list.innerHTML = "";
+
+        tasks.forEach((task, index) => {
+            let li = document.createElement("li");
+
+            let tick = document.createElement("span");
+            tick.innerHTML = "✅";
+            tick.className = "tick";
+
+            tick.onclick = () => {
+                tasks.splice(index, 1);
+                saveTasks();
+                renderTasks();
+            };
+
+            let span = document.createElement("span");
+            span.className = "task-text";
+            span.innerHTML = (index + 1) + ". 📝 " + task;
+
+            li.appendChild(tick);
+            li.appendChild(span);
+
+            list.appendChild(li);
+        });
+    }
+
+    function addTask() {
+        let input = document.getElementById("taskInput");
+        let value = input.value.trim();
+
+        if (value === "") return;
+
+        tasks.push(value);
+        input.value = "";
+
+        saveTasks();
+        renderTasks();
+    }
+
+    renderTasks();
+</script>
+
+</body>
+</html>
