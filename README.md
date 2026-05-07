@@ -45,7 +45,8 @@ DailyPlanner-WebApp/
 
 ## 📸 Preview
 
-(Add screenshots here later)
+<img width="1916" height="1011" alt="Screenshot 2026-05-07 152252" src="https://github.com/user-attachments/assets/4b27569f-b0fb-4d76-8da2-fcaee0c1cc50" />
+
 
 ---
 
